@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MikTeaShopInventorySystem.Views.InventoryPage"
+             Title="Inventory"
+             BackgroundImageSource="bg1.jpeg">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="MilkTeaShopInventorySystem"
+                   BackgroundColor="#D7B58D"
+                   FontSize="36"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Picker x:Name="CategoryPicker"
+                    Title="Filter by Category"
+                    SelectedIndexChanged="OnCategoryChanged"
+                    BackgroundColor="#D7B58D"
+                    TitleColor="#3E2723"
+                    FontSize="30"
+                    TextColor="Black" />
+
+            <Label x:Name="TotalQuantityLabel"
+                   Text="Total Quantity: 0"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="DarkGreen"
+                   HorizontalOptions="End" />
+
+            <CollectionView x:Name="ProductsCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="15"
+                               Padding="10"
+                               Margin="0,10"
+                               HasShadow="True"
+                               BackgroundColor="#D7B58D">
+
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                                <Image Source="{Binding CategoryImage}"
+                                       WidthRequest="60"
+                                       HeightRequest="60" />
+
+                                <VerticalStackLayout Grid.Column="1" Padding="10,0">
+
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#222" />
+
+                                    <Label Text="{Binding Category}"
+                                           FontSize="14"
+                                           TextColor="Gray" />
+
+                                    <!-- FIXED PRICE BINDING -->
+                                    <Label Text="{Binding Price, StringFormat='₱{0}'}"
+                                           FontSize="14"
+                                           TextColor="#444" />
+
+                                    <!-- FIXED QUANTITY BINDING -->
+                                    <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}"
+                                           FontSize="14"
+                                           TextColor="#444" />
+
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="2"
+                                        Text="Edit"
+                                        BackgroundColor="Red"
+                                        TextColor="White"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}" />
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <Button Text="Add Product"
+                    Clicked="OnAddProductClicked"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    CornerRadius="12" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

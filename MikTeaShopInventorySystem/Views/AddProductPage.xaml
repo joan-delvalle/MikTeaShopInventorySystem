@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MikTeaShopInventorySystem.Views.AddProductPage"
+             Title="Add Product"
+             BackgroundImageSource="bg1.jpeg">  
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <!-- Title -->
+            <Label Text="Add Product"
+                BackgroundColor="#D7B58D"
+                FontSize="40"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#3E2723" />
+
+            <!-- Product Picker -->
+            <Label Text="Select Product" FontSize="16" TextColor="#3E2723" BackgroundColor="#D7B58D"/>
+            <Picker x:Name="ProductPicker"  SelectedIndexChanged="OnProductSelected" TextColor="#3E2723" BackgroundColor="#D7B58D" >
+                <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                        <x:String>RedVelvet</x:String>
+                        <x:String>Okinawa</x:String>
+                        <x:String>WinterMelon</x:String>
+                        <x:String>Strawberry</x:String>
+                        <x:String>Matcha</x:String>
+                        <x:String>Ube</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <!-- Category Picker -->
+            <Label Text="Category" FontSize="20" TextColor="#3E2723" BackgroundColor="#D7B58D" />
+            <Picker x:Name="CategoryPicker"  TextColor="#3E2723" BackgroundColor="#D7B58D">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Classic</x:String>
+                        <x:String>Premium</x:String>
+                        <x:String>Fruit Tea</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- Price Entry -->
+            <Label Text="Price" FontSize="20" TextColor="#3E2723" BackgroundColor="#D7B58D"/>
+<Entry x:Name="PriceEntry"
+       Placeholder="Enter price"
+       Keyboard="Numeric"
+       TextColor="#3E2723"
+       PlaceholderColor="#3E2723"
+       BackgroundColor="#D7B58D"/>
+
+            <!-- Quantity Entry -->
+            <Label Text="Quantity" FontSize="20" TextColor="#3E2723"  BackgroundColor="#D7B58D"/>
+            <Entry x:Name="QuantityEntry"
+                Placeholder="Enter quantity"
+                Keyboard="Numeric"
+                TextColor="#3E2723"
+                PlaceholderColor="black"
+                BackgroundColor="#D7B58D"/>
+            
+
+            <!-- Submit Button -->
+            <Button Text="Add Product"
+                 Clicked="OnAddProductClicked"
+                 BackgroundColor="#D7B58D"
+                 TextColor="#3E2723"
+                 CornerRadius="12"
+                 FontAttributes="Bold"
+                 HeightRequest="45"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

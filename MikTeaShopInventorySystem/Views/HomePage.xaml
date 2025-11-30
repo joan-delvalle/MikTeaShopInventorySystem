@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MikTeaShopInventorySystem.Views.HomePage"
+             Title="Home"
+            BackgroundImageSource="bg1.jpeg">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="30" HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+
+            <!--Image -->
+            <Image Source="logo.jpeg"
+               HeightRequest="220"
+               Aspect="AspectFit"
+               HorizontalOptions="Center" />
+
+            <!-- Page Title -->
+            <Label Text="MilkTeaShopInventorySystem"
+               FontSize="34"
+               FontAttributes="Bold"
+               BackgroundColor="#D7B58D"
+               TextColor="#3E2723"
+               HorizontalOptions="Center" />
+
+            <!-- Inventory Button -->
+            <Button Text="View Inventory"
+                Clicked="OnInventoryClicked"
+                BackgroundColor="#D7B58D"
+                TextColor="#3E2723"
+                CornerRadius="15"
+                HeightRequest="50"
+                FontAttributes="Bold"
+                WidthRequest="250" />
+
+            <!-- Add Product Button -->
+            <Button Text="Add New Product"
+                Clicked="OnAddProductClicked"
+                BackgroundColor="#D7B58D"
+                TextColor="#3E2723"
+                CornerRadius="15"
+                HeightRequest="50"
+                FontAttributes="Bold"
+                WidthRequest="250" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

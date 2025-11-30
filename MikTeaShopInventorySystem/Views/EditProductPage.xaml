@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MikTeaShopInventorySystem.Views.EditProductPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundImageSource="bg1.jpeg">
+
+    <StackLayout Padding="20">
+        <Label Text="Edit Product" FontSize="50" HorizontalOptions="Center"  BackgroundColor="#B38A67" />
+        <Entry x:Name="ProductNameEntry" Placeholder="Product Name" TextColor="#3E2723"  BackgroundColor="#D7B58D"/>
+        <Entry x:Name="CategoryEntry" Placeholder="Category"  TextColor="#3E2723" BackgroundColor="#D7B58D"/>
+        <Entry x:Name="QuantityEntry" Placeholder="Quantity" Keyboard="Numeric" TextColor="#3E2723" BackgroundColor="#D7B58D"/>
+        <Entry x:Name="PriceEntry" Placeholder="Price" Keyboard="Numeric" TextColor="#3E2723" BackgroundColor="#D7B58D" />
+        <Button Text="Update" Clicked="OnUpdateClicked"  BackgroundColor="PaleVioletRed" TextColor="#3E2723"/>
+        <Button Text="Delete" Clicked="OnDeleteClicked" BackgroundColor="pink" TextColor="#3E2723"/>
+    </StackLayout>
+</ContentPage>
